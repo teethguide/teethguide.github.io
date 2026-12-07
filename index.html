@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل الأسنان | Teeth Guide</title>
+<meta name="description" content="دليل الأسنان: نصايح أسنان بالمصري في أقل من دقيقة، واختبر نفسك في صح ولا غلط. Teeth Guide — dental tips and quizzes in Arabic.">
+<meta name="keywords" content="دليل الأسنان, اسنان, دكتور اسنان, تبييض الاسنان, تسوس, صحة الفم, صح ولا غلط, teeth guide, dental tips, dentist, oral health, Egypt">
+<meta property="og:type" content="website">
+<meta property="og:title" content="دليل الأسنان | Teeth Guide — صح ولا غلط؟">
+<meta property="og:description" content="اختبر معلوماتك عن السنان في ١٠ أسئلة، ونصايح بالمصري في أقل من دقيقة.">
+<meta property="og:url" content="https://teethguide.github.io/">
+<meta property="og:image" content="https://teethguide.github.io/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="profile.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly Egyptian dentist next door — warm, quick, a bit playful, never preachy.
+   IDEA: the page behaves like a big smile under a dentist's lamp: the hero IS the mouth, the quiz is the check-up.
+   PICTURE: a large drawn smile with a brush sweeping across it and a lamp glow; teeth light up as you score.
+   COLOUR and TYPE: deep sea teal ground, mint teeth-white, one sharp amber; Baloo Bhaijaan 2 titles + Cairo body.
+   LAYOUT: hero smile band → quiz check-up → topics → upcoming videos → join the talk → footer links. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F3FBFA,#06222D);--band:light-dark(#0B3D4F,#0B3D4F);--card:light-dark(#FFFFFF,#0D3443);
+  --ink:light-dark(#0A2630,#E8F7F5);--soft:light-dark(#4A6670,#9CC3C2);--teal:#2EC4B6;--mint:#CBF3F0;--amber:#FFC857;--red:#FF6B6B;--line:light-dark(#D6ECEA,#164A5B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,"Geeza Pro",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",Cairo,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:#0B3D4F;color:#fff;display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .logo{display:flex;align-items:center;gap:10px;font-family:"Baloo Bhaijaan 2";font-size:22px;text-decoration:none}
+nav .links{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+nav .links a{text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;font-size:15px}
+nav .links a:hover,nav .links a:focus-visible{background:rgba(255,255,255,.12)}
+/* hero */
+.hero{background:radial-gradient(circle at 50% 38%,#145B70 0,#0B3D4F 45%,#06222D 100%);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p{font-size:18px;color:var(--mint);max-width:30em}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;font:700 16px Cairo,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.yt{background:#FF3B3B;color:#fff}.btn.ig{background:linear-gradient(90deg,#F58529,#DD2A7B,#8134AF);color:#fff}.btn.ghost{background:rgba(255,255,255,.12);color:#fff}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.smile{width:100%;height:auto;display:block}
+.stats{display:flex;gap:22px;margin-top:22px;flex-wrap:wrap;color:var(--mint);font-size:15px}
+.stats b{display:block;font:800 28px "Baloo Bhaijaan 2";color:var(--amber)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .pic{order:-1;max-width:460px;margin:0 auto}}
+/* quiz */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:28px;box-shadow:0 20px 50px -30px rgba(6,34,45,.5)}
+@media(max-width:760px){.quiz{grid-template-columns:1fr}}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-weight:600}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.ok{background:var(--teal)}.dots i.no{background:var(--red)}.dots i.cur{outline:3px solid var(--amber)}
+.qtext{font:800 clamp(24px,3.4vw,34px)/1.3 "Baloo Bhaijaan 2",Cairo;margin:18px 0 22px;min-height:2.6em}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ans button{min-height:64px;border-radius:20px;font:800 24px "Baloo Bhaijaan 2",Cairo;cursor:pointer;border:3px solid;background:transparent;color:var(--ink);transition:transform .15s}
+.ans .t{border-color:var(--teal)}.ans .f{border-color:var(--red)}
+.ans button:hover{transform:translateY(-2px)}.ans button:disabled{cursor:default;transform:none}
+.ans .t.win{background:var(--teal);color:#06222D}.ans .f.win{background:var(--red);color:#fff}.ans .lose{opacity:.35}
+.why{margin-top:16px;padding:14px 16px;border-radius:16px;background:light-dark(#EAF8F6,#0A2A36);min-height:56px;font-weight:600}
+.why.hide{visibility:hidden}
+.next{margin-top:14px;background:var(--amber);color:#06222D}
+.side{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;border-inline-start:1px dashed var(--line);padding-inline-start:24px}
+@media(max-width:760px){.side{border:0;padding:0}}
+.ring{width:150px;height:150px}
+.score{font:800 44px "Baloo Bhaijaan 2"}
+.best{color:var(--soft);font-size:14px}
+/* topics */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:24px}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.topic svg{width:56px;height:56px}
+.topic p{margin:0;color:var(--soft);font-size:15px}
+.topic a{margin-top:auto;font-weight:700;color:var(--teal);text-decoration:none}
+/* schedule */
+.sched{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.sched li{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+.sched .d{font:800 22px "Baloo Bhaijaan 2";color:var(--teal);white-space:nowrap;text-align:center}
+.sched .d small{display:block;font:600 12px Cairo;color:var(--soft)}
+.sched .k{font-size:12px;font-weight:700;color:var(--amber);display:block}
+.pill{white-space:nowrap;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;text-decoration:none}
+.pill.on{background:#FF3B3B;color:#fff}.pill.soon{background:var(--line);color:var(--soft)}
+@media(max-width:520px){.sched li{grid-template-columns:64px minmax(0,1fr)}.sched .pill{grid-column:2;justify-self:start}}
+/* talk */
+.talk{background:#0B3D4F;color:#fff}
+.poll{display:grid;gap:10px;margin-top:18px;max-width:640px}
+.opt{position:relative;overflow:hidden;border-radius:16px;border:2px solid rgba(255,255,255,.2);background:transparent;color:#fff;font:700 17px Cairo;text-align:start;padding:14px 18px;cursor:pointer;min-height:52px}
+.opt span.bar{position:absolute;inset-block:0;inset-inline-start:0;background:rgba(46,196,182,.35);width:0;transition:width .6s}
+.opt b,.opt em{position:relative}.opt em{float:inline-end;font-style:normal;color:var(--amber)}
+.ideas{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 6px}
+.idea{flex:0 0 min(300px,80%);scroll-snap-align:start;background:rgba(255,255,255,.08);border-radius:20px;padding:18px;font-weight:600}
+.idea small{display:block;color:var(--amber);margin-bottom:6px}
+footer{background:#06222D;color:#9CC3C2;text-align:center;padding:32px 16px;font-size:14px}
+footer .cta{justify-content:center}
+.note{font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<nav aria-label="القائمة">
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#06222D" stroke="#2EC4B6" stroke-width="2"/><path d="M20 18c5-4 9 0 12 0s7-4 12 0c4 4 2 12 0 17-2 6-2 14-6 14-3 0-3-9-6-9s-3 9-6 9c-4 0-4-8-6-14-2-5-4-13 0-17z" fill="#fff"/></svg>دليل الأسنان</a>
+  <div class="links"><a href="#quiz">صح ولا غلط</a><a href="#topics">المواضيع</a><a href="#videos">الفيديوهات الجاية</a><a href="#talk">شاركنا رأيك</a></div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>سنانك تستاهل دقيقة من وقتك</h1>
+      <p>نصايح أسنان بالمصري في أقل من دقيقة، من غير كلام معقد. اختبر نفسك، اتعلم حاجة جديدة كل يوم، وشاركنا رأيك.</p>
+      <p class="note" style="color:#9CC3C2">Teeth Guide — quick dental tips and quizzes in Egyptian Arabic.</p>
+      <div class="cta">
+        <a class="btn yt" href="https://www.youtube.com/@TeethGuide">▶ القناة على يوتيوب</a>
+        <a class="btn ig" href="https://www.instagram.com/_teethguide/">إنستجرام</a>
+        <a class="btn ghost" href="#quiz">جرّب الكويز</a>
+      </div>
+      <div class="stats"><span><b>+٣٠</b>فيديو قصير</span><span><b>يوميًا</b>الساعة ٧ بالليل</span><span><b>عربي + EN</b>نسختين</span></div>
+    </div>
+    <div class="pic">
+      <svg class="smile" viewBox="0 0 520 440" role="img" aria-label="رسمة ابتسامة وفرشاة أسنان">
+        <defs>
+          <radialGradient id="lamp" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFC857" stop-opacity=".35"/><stop offset="1" stop-color="#FFC857" stop-opacity="0"/></radialGradient>
+          <linearGradient id="tooth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E4F3F1"/></linearGradient>
+          <g id="tu"><rect x="-26" y="-48" width="52" height="68" rx="14" fill="url(#tooth)" stroke="#BFD9D6" stroke-width="2"/><rect x="-18" y="-40" width="10" height="30" rx="5" fill="#fff" opacity=".9"/></g>
+        </defs>
+        <circle cx="260" cy="190" r="210" fill="url(#lamp)"/>
+        <ellipse cx="260" cy="410" rx="190" ry="16" fill="#000" opacity=".25"/>
+        <path d="M60 170 Q260 60 460 170 Q450 380 260 400 Q70 380 60 170Z" fill="#F28C9B"/>
+        <path d="M90 180 Q260 100 430 180 Q420 350 260 365 Q100 350 90 180Z" fill="#5A1E2C"/>
+        <path d="M95 182 Q260 120 425 182 L425 205 Q260 150 95 205Z" fill="#F4A6B2"/>
+        <g id="up"></g><g id="lo"></g>
+        <path d="M110 330 Q260 380 410 330 L410 345 Q260 395 110 345Z" fill="#F4A6B2"/>
+        <g id="brush"><g class="sweep">
+          <rect x="-150" y="-12" width="230" height="24" rx="12" fill="#2EC4B6"/><rect x="-150" y="-4" width="150" height="6" rx="3" fill="#CBF3F0" opacity=".7"/>
+          <rect x="72" y="-16" width="62" height="20" rx="8" fill="#fff"/><g fill="#fff"></g>
+        </g></g>
+        <g id="spark" fill="#FFC857"></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="quiz">
+  <div class="wrap">
+    <h2>صح ولا غلط؟ اختبر نفسك</h2>
+    <p class="note">١٠ أسئلة من فيديوهات القناة. كل إجابة صح بتنوّر سنة في الابتسامة فوق 😁</p>
+    <div class="quiz" style="margin-top:18px">
+      <div>
+        <div class="qhead"><span id="qn">سؤال ١ من ١٠</span><span class="dots" id="dots"></span></div>
+        <div class="qtext" id="qt"></div>
+        <div class="ans"><button class="t" id="bt" type="button">صح</button><button class="f" id="bf" type="button">غلط</button></div>
+        <div class="why hide" id="why" aria-live="polite"></div>
+        <button class="btn next" id="nx" type="button" hidden>السؤال اللي بعده ←</button>
+      </div>
+      <div class="side">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="#2EC4B6" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .5s"/></svg>
+        <div class="score" id="sc">٠ / ١٠</div>
+        <div id="msg">يلا نبدأ!</div>
+        <div class="best" id="best"></div>
+        <button class="btn ghost" id="rs" type="button" style="background:var(--line);color:var(--ink)">ابدأ من الأول</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="topics" style="padding-top:0">
+  <div class="wrap">
+    <h2>مواضيع بتهم كل الناس</h2>
+    <div class="grid" id="tg"></div>
+  </div>
+</section>
+
+<section class="band" id="videos" style="padding-top:0">
+  <div class="wrap">
+    <h2>الفيديوهات الجاية على القناة</h2>
+    <p class="note">فيديو جديد كل يوم الساعة ٧ بالليل بتوقيت مصر. اللينك بيشتغل يوم ما الفيديو ينزل.</p>
+    <ul class="sched" id="sl"></ul>
+  </div>
+</section>
+
+<section class="band talk" id="talk">
+  <div class="wrap">
+    <h2>شاركنا رأيك</h2>
+    <p style="color:var(--mint)">إيه أكتر حاجة بتخوفك عند دكتور الأسنان؟ اختار وشوف إنت مع مين.</p>
+    <div class="poll" id="poll"></div>
+    <p class="note" style="color:#9CC3C2">النتيجة هنا للتسلية ومحفوظة على جهازك بس. قولنا رأيك بجد في كومنتات يوتيوب وإنستجرام 👇</p>
+    <h3 style="margin-top:26px">أسئلة للنقاش الأسبوع ده</h3>
+    <div class="ideas" id="ideas" tabindex="0" aria-label="أسئلة للنقاش"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="cta"><a class="btn yt" href="https://www.youtube.com/@TeethGuide">يوتيوب: دليل الأسنان</a><a class="btn ig" href="https://www.instagram.com/_teethguide/">إنستجرام: ‎_teethguide</a></div>
+  <p>المحتوى للتوعية بس، ومش بديل عن كشف دكتور الأسنان.</p>
+  <p>© ٢٠٢٦ دليل الأسنان | Teeth Guide</p>
+</footer>
+
+<script>
+{
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const YT='https://www.youtube.com/shorts/';
+// smile: teeth rows
+const up=document.getElementById('up'),lo=document.getElementById('lo'),NS='http://www.w3.org/2000/svg';
+const UX=[130,182,232,286,338,390],teeth=[];
+UX.forEach((x,i)=>{const u=document.createElementNS(NS,'use');u.setAttribute('href','#tu');u.setAttribute('transform',`translate(${x},${222+Math.abs(i-2.5)*6})`);up.appendChild(u);teeth.push(u);});
+UX.forEach((x,i)=>{const u=document.createElementNS(NS,'use');u.setAttribute('href','#tu');u.setAttribute('transform',`translate(${x},${318-Math.abs(i-2.5)*5}) scale(.9,-.85)`);lo.appendChild(u);teeth.push(u);});
+const bristles=document.querySelector('#brush .sweep g');let b='';for(let k=0;k<7;k++)b+=`<rect x="${78+k*8}" y="-44" width="4" height="30" rx="2"/>`;bristles.innerHTML=b;
+const sweep=document.querySelector('#brush .sweep'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0=performance.now();
+function anim(t){const s=(t-t0)/1000;const x=260+Math.sin(s*1.4)*120,y=205+Math.sin(s*5.6)*6;sweep.setAttribute('transform',`translate(${x},${y}) rotate(${-4+Math.sin(s*2.8)*3})`);if(!reduce)requestAnimationFrame(anim);}
+sweep.setAttribute('transform','translate(300,205)');if(!reduce)requestAnimationFrame(anim);
+function lightTeeth(n){teeth.forEach((u,i)=>u.style.filter=i<n?'drop-shadow(0 0 8px #FFC857)':'');}
+// quiz
+const Q=[
+ ['الفرشاة الجامدة بتنضف أحسن',false,'غلط: الفرشاة الجامدة بتأذي اللثة والمينا. استخدم فرشاة سوفت.'],
+ ['لازم تغيّر الفرشاة كل ٣ شهور',true,'صح: أو أول ما شعرها يتفتح.'],
+ ['المعجون لازم يغطي الفرشاة كلها',false,'غلط: حباية قد البسلة كفاية للكبار.'],
+ ['العصير الطبيعي مش بيسوّس',false,'غلط: فيه سكر وحموضة، والمهم كمان عدد المرات.'],
+ ['اللبان من غير سكر بيفيد سنانك',true,'صح: بيزوّد الريق اللي بيعادل الحموضة.'],
+ ['اللثة بتنزف يبقى بطّل تفرش مكانها',false,'غلط: كمّل بلطف وراجع دكتورك، النزيف علامة التهاب.'],
+ ['سنان اللبن مش مهمة عشان هتقع',false,'غلط: بتحجز مكان السنان الدايمة وبتساعد في الكلام والأكل.'],
+ ['الأسبرين جنب السنة بيريّح الوجع',false,'غلط: ممكن يحرق اللثة. كلّم دكتورك.'],
+ ['المينا أقوى مادة في جسمك',true,'صح: أقوى من العضم كمان، بس مش بتتجدد.'],
+ ['لو الوجع راح يبقى المشكلة خلصت',false,'غلط: ساعات العصب بيكون مات. لازم كشف.']];
+const qt=document.getElementById('qt'),qn=document.getElementById('qn'),why=document.getElementById('why'),bt=document.getElementById('bt'),bf=document.getElementById('bf'),nx=document.getElementById('nx'),
+  sc=document.getElementById('sc'),arc=document.getElementById('arc'),msg=document.getElementById('msg'),dots=document.getElementById('dots'),best=document.getElementById('best');
+let i=0,score=0,res=[];
+const getBest=()=>{try{return +localStorage.getItem('tg_best')||0}catch(e){return 0}};
+function draw(){qn.textContent=`سؤال ${AR(i+1)} من ${AR(Q.length)}`;qt.textContent=Q[i][0]+'؟';why.className='why hide';why.textContent='';nx.hidden=true;
+  [bt,bf].forEach(b=>{b.disabled=false;b.classList.remove('win','lose')});
+  dots.innerHTML=Q.map((_,k)=>`<i class="${res[k]===true?'ok':res[k]===false?'no':''}${k===i?' cur':''}"></i>`).join('');
+  sc.textContent=`${AR(score)} / ${AR(Q.length)}`;arc.style.strokeDashoffset=314-314*score/Q.length;lightTeeth(score);
+  const bb=getBest();best.textContent=bb?`أحسن نتيجة ليك: ${AR(bb)} من ${AR(Q.length)}`:'';}
+function answer(v){const ok=v===Q[i][1];res[i]=ok;if(ok)score++;
+  (Q[i][1]?bt:bf).classList.add('win');(Q[i][1]?bf:bt).classList.add('lose');bt.disabled=bf.disabled=true;
+  why.textContent=(ok?'👏 برافو! ':'😅 قربت! ')+Q[i][2];why.className='why';
+  msg.textContent=ok?'إجابة صح!':'ولا يهمك، كمّل';
+  if(i<Q.length-1){nx.hidden=false;nx.focus();}else finish();
+  sc.textContent=`${AR(score)} / ${AR(Q.length)}`;arc.style.strokeDashoffset=314-314*score/Q.length;lightTeeth(score);
+  dots.innerHTML=Q.map((_,k)=>`<i class="${res[k]===true?'ok':res[k]===false?'no':''}${k===i?' cur':''}"></i>`).join('');}
+function finish(){const m=score>=9?'دكتور أسنان متخفي 😎':score>=7?'معلوماتك قوية جدًا 💪':score>=5?'مش وحش، الفيديوهات هتكمّلك 🙂':'محتاج تتفرج على القناة 😄';
+  msg.textContent=`خلصت! ${m}`;try{if(score>getBest())localStorage.setItem('tg_best',score)}catch(e){}
+  nx.hidden=false;nx.textContent='اكتب نتيجتك في الكومنتات على يوتيوب ←';nx.onclick=()=>{location.href='https://www.youtube.com/@TeethGuide/shorts'};}
+bt.onclick=()=>answer(true);bf.onclick=()=>answer(false);
+nx.onclick=()=>{i++;draw();};
+document.getElementById('rs').onclick=()=>{i=0;score=0;res=[];nx.textContent='السؤال اللي بعده ←';nx.onclick=()=>{i++;draw();};msg.textContent='يلا نبدأ!';draw();};
+draw();
+// topics
+const ic=(c,d)=>`<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="${c}" opacity=".18"/>${d}</svg>`;
+const tooth='<path d="M17 15c4-3 7 0 11 0s7-3 11 0c3 3 2 9 0 13-2 5-2 12-5 12-3 0-3-7-6-7s-3 7-6 7c-3 0-3-7-5-12-2-4-3-10 0-13z" fill="#2EC4B6"/>';
+const T=[['التفريش الصح','الزاوية، الحركة، والدقيقتين.','https://www.youtube.com/shorts/NS1SRbIAK2E'],['ريحة الفم','السبب غالبًا في اللسان مش المعدة.',''],['التبييض','إيه الآمن وإيه الخرافة.',''],
+ ['بعد الخلع','أول ٢٤ ساعة: اعمل وما تعملش.',''],['ضرس العقل','مش كل ضرس عقل لازم يتخلع.',''],['سنان الأطفال','أول زيارة مع أول سنة.',''],['الحساسية','سنانك بتنمل مع الساقع؟',''],['وجع السنان','٥ أسباب ولكل سبب علاج.','']];
+document.getElementById('tg').innerHTML=T.map(([h,p,u])=>`<article class="topic">${ic('#2EC4B6',tooth)}<h3>${h}</h3><p>${p}</p><a href="${u||'https://www.youtube.com/@TeethGuide/shorts'}">اتفرج على يوتيوب ←</a></article>`).join('');
+// schedule
+const S=[['2026-12-10','EIKPHZG4QDk','بتغسل سنانك غلط؟','نصيحة'],['2026-12-11','ZkmzVQcgguE','ريحة بقك وحشة؟','نصيحة'],['2026-12-12','kOL8msX6Zd0','تبييض الأسنان بالليمون والفحم؟','خرافات'],
+ ['2026-12-20','qtgvTS6592I','لسه خالع ضرسك؟','نصيحة'],['2026-12-21','uT2HHseWqMg','ضرس العقل لازم يتخلع؟','نصيحة'],['2026-12-22','RVTJ79yPdRs','أول زيارة لطفلك عند الدكتور','للأهالي'],['2026-12-23','hSMmxBdEHcM','سنانك بتنمل مع الساقع؟','نصيحة'],
+ ['2026-12-24','_gCYuTo2H6Y','غسيل السنان','كويز صح ولا غلط'],['2026-12-25','JlZ7yAM8lk4','السكر والتسوس','كويز صح ولا غلط'],['2026-12-26','C5BWlEAwplo','نزيف اللثة','كويز صح ولا غلط'],['2026-12-27','zpwG3G2zVRs','سنان الأطفال','كويز صح ولا غلط'],
+ ['2026-12-28','mvQpBnWbdQM','تبييض وابتسامة','كويز صح ولا غلط'],['2026-12-29','3Y3UHaZtfnQ','عادات بتبوّظ سنانك','كويز صح ولا غلط'],['2026-12-30','_25ic_7ixx4','الوجع ودكتور السنان','كويز صح ولا غلط'],['2026-12-31','1AOO9SU5GpE','معلومات غريبة عن سنانك','كويز صح ولا غلط']];
+const now=new Date(),M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+document.getElementById('sl').innerHTML=S.map(([d,id,t,k])=>{const [y,m,dd]=d.split('-').map(Number),pub=new Date(y,m-1,dd,19,0);const on=now>=pub;
+  return `<li><div class="d">${AR(dd)}<small>${M[m-1]}</small></div><div><span class="k">${k}</span>${t}</div>${on?`<a class="pill on" href="${YT+id}">▶ اتفرج</a>`:`<span class="pill soon">ينزل ٧ م</span>`}</li>`}).join('');
+// poll
+const P=['الحقنة 💉','صوت الموتور 🔊','الفاتورة 💸','ولا حاجة، أنا جامد 😎'],base=[38,27,22,13];
+const poll=document.getElementById('poll');let voted=null;try{voted=localStorage.getItem('tg_poll')}catch(e){}
+function drawPoll(){const v=base.map((x,k)=>x+(String(k)===voted?1:0)),tot=v.reduce((a,b)=>a+b,0);
+  poll.innerHTML=P.map((p,k)=>`<button class="opt" type="button" data-k="${k}"><span class="bar" style="width:${voted!==null?Math.round(v[k]/tot*100):0}%"></span><b>${p}</b>${voted!==null?`<em>${AR(Math.round(v[k]/tot*100))}٪</em>`:''}</button>`).join('');}
+poll.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;voted=b.dataset.k;try{localStorage.setItem('tg_poll',voted)}catch(er){}drawPoll();});
+drawPoll();
+// ideas
+const I=[['نقاش','فرشاة كهربا ولا عادية؟ إنت مع مين وليه؟'],['تحدي','احسب كام ثانية بتغسل سنانك النهاردة وقولنا ⏱'],['ذكريات','خرافة سمعتها من تيتة عن السنان؟ اكتبها ونقولك صح ولا غلط'],
+ ['سؤال','إمتى آخر مرة كشفت على سنانك؟'],['كمّل الجملة','أنا بغسل سناني ___ في اليوم'],['سؤال الأسبوع','أحسن سؤال في الكومنتات هنعمله فيديو كامل']];
+document.getElementById('ideas').innerHTML=I.map(([a,b])=>`<div class="idea"><small>${a}</small>${b}</div>`).join('');
+}
+</script>
+</body>
+</html>
