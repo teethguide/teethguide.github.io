@@ -78,6 +78,14 @@ nav .links a:hover,nav .links a:focus-visible{background:rgba(255,255,255,.12)}
 .topic svg{width:56px;height:56px}
 .topic p{margin:0;color:var(--soft);font-size:15px}
 .topic a{margin-top:auto;font-weight:700;color:var(--teal);text-decoration:none}
+/* sections + clinics */
+.sec{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.sec b{font:800 20px "Baloo Bhaijaan 2",Cairo}
+.sec p{margin:0;color:var(--soft);font-size:15px}
+.tag{align-self:flex-start;margin-top:auto;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--line);color:var(--soft)}
+.tag.on{background:var(--c);color:#06222D}
+.clinic{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;background:#0B3D4F;color:#fff;border-radius:26px;padding:28px}
+.clinic h2{margin-top:0}.clinic p{margin:0;color:var(--mint);max-width:560px}
 /* schedule */
 .sched{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
 .sched li{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px}
@@ -104,7 +112,7 @@ footer .cta{justify-content:center}
 <body>
 <nav aria-label="القائمة">
   <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#06222D" stroke="#2EC4B6" stroke-width="2"/><path d="M20 18c5-4 9 0 12 0s7-4 12 0c4 4 2 12 0 17-2 6-2 14-6 14-3 0-3-9-6-9s-3 9-6 9c-4 0-4-8-6-14-2-5-4-13 0-17z" fill="#fff"/></svg>دليل الأسنان</a>
-  <div class="links"><a href="#quiz">صح ولا غلط</a><a href="#topics">المواضيع</a><a href="#videos">الفيديوهات الجاية</a><a href="#talk">شاركنا رأيك</a></div>
+  <div class="links"><a href="#quiz">صح ولا غلط</a><a href="#topics">المواضيع</a><a href="#sections">الأقسام</a><a href="#clinics">للعيادات</a><a href="#videos">الفيديوهات الجاية</a><a href="#talk">شاركنا رأيك</a></div>
 </nav>
 
 <header class="band hero" id="top">
@@ -171,6 +179,34 @@ footer .cta{justify-content:center}
   <div class="wrap">
     <h2>مواضيع بتهم كل الناس</h2>
     <div class="grid" id="tg"></div>
+  </div>
+</section>
+
+<section class="band" id="sections" style="padding-top:0">
+  <div class="wrap">
+    <h2>أقسام دليل الأسنان</h2>
+    <p class="note">براند واحد، وكل قسم متخصص في مجال من مجالات الأسنان.</p>
+    <div class="grid secs">
+      <div class="sec" style="--c:#2EC4B6"><b>دليل الأسنان</b><p>وقاية، خرافات، وكويز صح ولا غلط للكل.</p><span class="tag on">شغال</span></div>
+      <div class="sec" style="--c:#9B8CFF"><b>دليل الأطفال</b><p>أول سنة، التسنين، وإزاي الطفل ما يخافش من الدكتور.</p><span class="tag on">شغال</span></div>
+      <div class="sec" style="--c:#FF8A5B"><b>دليل الابتسامة</b><p>تبييض، فينير، وهوليوود سمايل بتوقعات واقعية.</p><span class="tag on">شغال</span></div>
+      <div class="sec" style="--c:#FF6B6B"><b>دليل الطوارئ</b><p>ألم مفاجئ أو سنة اتكسرت: تعمل إيه دلوقتي.</p><span class="tag on">شغال</span></div>
+      <div class="sec" style="--c:#5BD68A"><b>دليل التقويم</b><p>معدني ولا شفاف، والعناية أثناء التقويم.</p><span class="tag">قريبًا</span></div>
+      <div class="sec" style="--c:#4FC3F7"><b>دليل الزراعة والتركيبات</b><p>زراعة، طقم، جسر، والفرق بينهم.</p><span class="tag">قريبًا</span></div>
+      <div class="sec" style="--c:#FFC857"><b>دليل الطلبة والأطباء</b><p>حالات ومراجعات وأدوات لطلبة طب الأسنان.</p><span class="tag">قريبًا</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="clinics" style="padding-top:0">
+  <div class="wrap">
+    <div class="clinic">
+      <div>
+        <h2>للعيادات: محتوى جاهز باسم عيادتك</h2>
+        <p>شورتس وكويزات «صح ولا غلط» بالصوت المصري وبلوجو عيادتك، جاهزة للنشر على يوتيوب وإنستجرام كل أسبوع.</p>
+      </div>
+      <a class="btn ig" href="https://ig.me/m/_teethguide">كلّمنا على إنستجرام</a>
+    </div>
   </div>
 </section>
 
