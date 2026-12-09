@@ -320,6 +320,29 @@ const I=[['نقاش','فرشاة كهربا ولا عادية؟ إنت مع مي
 document.getElementById('ideas').innerHTML=I.map(([a,b])=>`<div class="idea"><small>${a}</small>${b}</div>`).join('');
 }
 </script>
+<script>
+// click tracking → GoatCounter "events" (shown on the same dashboard). No personal data is sent.
+(function(){
+ const send=(path,title)=>{const go=()=>window.goatcounter&&goatcounter.count&&goatcounter.count({path:path.slice(0,200),title:title||'',event:true});
+  if(window.goatcounter&&goatcounter.count)go();else setTimeout(go,1500);};
+ const label=el=>(el.innerText||el.getAttribute('aria-label')||'').trim().replace(/\s+/g,' ').slice(0,50);
+ document.addEventListener('click',e=>{const el=e.target.closest('a,button');if(!el)return;
+  const sec=(el.closest('section[id],header,nav,footer')||{}).id||(el.closest('nav')?'nav':el.closest('footer')?'footer':'top');
+  // quiz answers: which question, what they picked, right or wrong (read after the page's own handler runs)
+  if(el.id==='bt'||el.id==='bf'){if(el.disabled)return;const $=id=>(document.getElementById(id)||{}).textContent||'',n=($('qn').match(/[٠-٩\d]+/)||['?'])[0],qt=$('qt'),pick=el.id==='bt'?'صح':'غلط';
+   setTimeout(()=>{send(`quiz/q${n} ${pick} ${el.classList.contains('win')?'✓':'✗'}`,qt);if(/خلصت/.test($('msg')))send(`quiz/finished ${$('sc').replace(/\s/g,'')}`,'quiz');},0);return;}
+  if(el.id==='nx'){if(/يوتيوب/.test(el.textContent))send('quiz/score → youtube','quiz');return;}
+  if(el.id==='rs'){send('quiz/restart','quiz');return;}
+  if(el.classList.contains('opt')){send('poll/'+label(el).replace(/\s*[٠-٩\d]+٪.*$/,''),'poll');return;}
+  const h=el.getAttribute('href')||'';let k;
+  if(/youtube\.com/.test(h))k='out/youtube';else if(/instagram\.com|ig\.me/.test(h))k='out/instagram';else if(/tiktok\.com/.test(h))k='out/tiktok';
+  else if(h.startsWith('#'))k='nav/'+h.slice(1);else if(h)k='out/other';else k='button';
+  send(`${k} · ${label(el)}`,sec);},true);
+ // how far people scroll: count each section the first time it shows up
+ const seen=new Set(),io=new IntersectionObserver(es=>es.forEach(x=>{const id=x.target.id;if(x.isIntersecting&&!seen.has(id)){seen.add(id);send('seen/'+id,'scroll');}}),{threshold:0.25});
+ document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+})();
+</script>
 <script data-goatcounter="https://teethguide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
