@@ -48,11 +48,19 @@ nav .links a:hover,nav .links a:focus-visible{background:rgba(255,255,255,.12)}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;font:700 16px Cairo,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn.yt{background:#FF3B3B;color:#fff}.btn.ig{background:linear-gradient(90deg,#F58529,#DD2A7B,#8134AF);color:#fff}.btn.ghost{background:rgba(255,255,255,.12);color:#fff}.btn.tt{background:#000;color:#fff;box-shadow:-3px 0 0 #25F4EE,3px 0 0 #FE2C55}
+[hidden]{display:none!important}
+.btn.go{background:#FFC857;color:#06222D;font-size:20px;min-height:60px;padding:12px 28px;width:100%;max-width:420px;justify-content:center;box-shadow:0 8px 24px rgba(255,200,87,.35);animation:gopulse 2.2s ease-in-out infinite}
+.btn.go{flex-direction:column;gap:0;line-height:1.3}.btn.go small{font:600 14px Cairo,sans-serif;opacity:.8}
+@keyframes gopulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.btn.go{animation:none}}
+.endcta{margin-top:18px;padding:18px;border-radius:20px;background:#06222D;color:#fff;text-align:center}
+.endcta h3{margin:0 0 6px;font-size:20px}.endcta p{margin:0 0 12px;color:#9CC3C2}
+.endcta .cta{justify-content:center;margin-top:8px}.btn.wa{background:#25D366;color:#06222D}
 .btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 .smile{width:100%;height:auto;display:block}
 .stats{display:flex;gap:22px;margin-top:22px;flex-wrap:wrap;color:var(--mint);font-size:15px}
 .stats b{display:block;font:800 28px "Baloo Bhaijaan 2";color:var(--amber)}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .pic{order:-1;max-width:460px;margin:0 auto}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:12px}.hero .pic{order:2;max-width:300px;margin:0 auto}.hero .note{display:none}.hero h1{font-size:34px}.hero p{font-size:16px}.btn.go{max-width:none}}
 /* quiz */
 .quiz{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:28px;box-shadow:0 20px 50px -30px rgba(6,34,45,.5)}
 @media(max-width:760px){.quiz{grid-template-columns:1fr}}
@@ -128,11 +136,11 @@ footer .cta{justify-content:center}
       <h1>سنانك تستاهل دقيقة من وقتك</h1>
       <p>نصايح أسنان بالمصري في أقل من دقيقة، من غير كلام معقد. اختبر نفسك، اتعلم حاجة جديدة كل يوم، وشاركنا رأيك.</p>
       <p class="note" style="color:#9CC3C2">Teeth Guide — quick dental tips and quizzes in Egyptian Arabic.</p>
+      <a class="btn go" href="#quiz" id="goquiz">🦷 اختبر نفسك في ٦٠ ثانية <small>١٠ أسئلة صح ولا غلط</small></a>
       <div class="cta">
-        <a class="btn yt" href="https://www.youtube.com/@TeethGuide">▶ القناة على يوتيوب</a>
+        <a class="btn yt" href="https://www.youtube.com/@TeethGuide?sub_confirmation=1">▶ اشترك في يوتيوب</a>
         <a class="btn ig" href="https://www.instagram.com/_teethguide/">إنستجرام</a>
         <a class="btn tt" href="https://www.tiktok.com/@teeth_guide">تيك توك</a>
-        <a class="btn ghost" href="#quiz">جرّب الكويز</a>
       </div>
       <div class="stats"><span><b>+٣٠</b>فيديو قصير</span><span><b>يوميًا</b>الساعة ٦ بالليل</span><span><b>عربي + EN</b>نسختين</span></div>
     </div>
@@ -178,6 +186,15 @@ footer .cta{justify-content:center}
         <div id="msg">يلا نبدأ!</div>
         <div class="best" id="best"></div>
         <button class="btn ghost" id="rs" type="button" style="background:var(--line);color:var(--ink)">ابدأ من الأول</button>
+      </div>
+    </div>
+    <div class="endcta" id="endcta" hidden>
+      <h3 id="endt">برافو! 🎉</h3>
+      <p>عاوز كويز جديد كل أسبوع وحلقات «حكاية د. سِنّة»؟ اشترك وتابعنا 👇</p>
+      <div class="cta">
+        <a class="btn yt" href="https://www.youtube.com/@TeethGuide?sub_confirmation=1">🔔 اشترك في يوتيوب</a>
+        <a class="btn ig" href="https://www.instagram.com/_teethguide/">تابعنا على إنستجرام</a>
+        <a class="btn wa" id="share" href="#" target="_blank" rel="noopener">تحدّى صاحبك على واتساب</a>
       </div>
     </div>
   </div>
@@ -288,10 +305,12 @@ function answer(v){const ok=v===Q[i][1];res[i]=ok;if(ok)score++;
   dots.innerHTML=Q.map((_,k)=>`<i class="${res[k]===true?'ok':res[k]===false?'no':''}${k===i?' cur':''}"></i>`).join('');}
 function finish(){const m=score>=9?'دكتور أسنان متخفي 😎':score>=7?'معلوماتك قوية جدًا 💪':score>=5?'مش وحش، الفيديوهات هتكمّلك 🙂':'محتاج تتفرج على القناة 😄';
   msg.textContent=`خلصت! ${m}`;try{if(score>getBest())localStorage.setItem('tg_best',score)}catch(e){}
-  nx.hidden=false;nx.textContent='اكتب نتيجتك في الكومنتات على يوتيوب ←';nx.onclick=()=>{location.href='https://www.youtube.com/@TeethGuide/shorts'};}
+  nx.hidden=true;const ec=document.getElementById('endcta');ec.hidden=false;document.getElementById('endt').textContent=`جبت ${AR(score)} من ${AR(Q.length)}! 🎉`;
+  document.getElementById('share').href='https://wa.me/?text='+encodeURIComponent(`أنا جبت ${score} من ${Q.length} في كويز السنان 🦷 تقدر تغلبني؟ https://teethguide.github.io/#quiz`);
+  setTimeout(()=>ec.scrollIntoView({behavior:'smooth',block:'center'}),400);}
 bt.onclick=()=>answer(true);bf.onclick=()=>answer(false);
 nx.onclick=()=>{i++;draw();};
-document.getElementById('rs').onclick=()=>{i=0;score=0;res=[];nx.textContent='السؤال اللي بعده ←';nx.onclick=()=>{i++;draw();};msg.textContent='يلا نبدأ!';draw();};
+document.getElementById('rs').onclick=()=>{document.getElementById('endcta').hidden=true;i=0;score=0;res=[];nx.textContent='السؤال اللي بعده ←';nx.onclick=()=>{i++;draw();};msg.textContent='يلا نبدأ!';draw();};
 draw();
 // topics
 const ic=(c,d)=>`<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="${c}" opacity=".18"/>${d}</svg>`;
@@ -319,6 +338,7 @@ const I=[['نقاش','فرشاة كهربا ولا عادية؟ إنت مع مي
  ['سؤال','إمتى آخر مرة كشفت على سنانك؟'],['كمّل الجملة','أنا بغسل سناني ___ في اليوم'],['سؤال الأسبوع','أحسن سؤال في الكومنتات هنعمله فيديو كامل']];
 document.getElementById('ideas').innerHTML=I.map(([a,b])=>`<div class="idea"><small>${a}</small>${b}</div>`).join('');
 }
+document.getElementById('goquiz').addEventListener('click',()=>setTimeout(()=>{const b=document.getElementById('bt');b&&b.focus({preventScroll:true})},600));
 </script>
 <script>
 // click tracking → GoatCounter "events" (shown on the same dashboard). No personal data is sent.
@@ -335,7 +355,7 @@ document.getElementById('ideas').innerHTML=I.map(([a,b])=>`<div class="idea"><sm
   if(el.id==='rs'){send('quiz/restart','quiz');return;}
   if(el.classList.contains('opt')){send('poll/'+label(el).replace(/\s*[٠-٩\d]+٪.*$/,''),'poll');return;}
   const h=el.getAttribute('href')||'';let k;
-  if(/youtube\.com/.test(h))k='out/youtube';else if(/instagram\.com|ig\.me/.test(h))k='out/instagram';else if(/tiktok\.com/.test(h))k='out/tiktok';
+  if(/youtube\.com/.test(h))k='out/youtube';else if(/instagram\.com|ig\.me/.test(h))k='out/instagram';else if(/tiktok\.com/.test(h))k='out/tiktok';else if(/wa\.me/.test(h))k='out/whatsapp-share';
   else if(h.startsWith('#'))k='nav/'+h.slice(1);else if(h)k='out/other';else k='button';
   send(`${k} · ${label(el)}`,sec);},true);
  // how far people scroll: count each section the first time it shows up
